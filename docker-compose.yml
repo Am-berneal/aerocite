@@ -1,0 +1,12 @@
+services:
+  aerocite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aerocite:latest
+    container_name: aerocite
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped

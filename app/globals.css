@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- AeroCite / ASME Aviation Portal design tokens ---- */
+  --color-primary: #003C71;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #D4E3FF;
+  --color-on-primary-container: #001C3A;
+
+  --color-secondary: #0077C8;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D2E4FF;
+  --color-on-secondary-container: #001D36;
+
+  --color-warning: #F2A900;
+  --color-on-warning: #281900;
+  --color-warning-container: #FFEEDA;
+  --color-on-warning-container: #432C00;
+
+  --color-success: #146C2E;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D7F5DF;
+  --color-on-success-container: #072711;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --color-surface: #FFFFFF;
+  --color-surface-container-low: #F5F7FA;
+  --color-surface-container: #F0F0F5;
+  --color-surface-container-high: #E2E2E7;
+  --color-on-surface: #1A1A1A;
+  --color-on-surface-variant: #45474B;
+  --color-outline: #76777B;
+  --color-outline-variant: #C6C6CB;
+
+  /* Type pairing: a geometric display face for headlines/identity,
+     a warm humanist grotesk for reading body copy, and a true
+     monospace with ligatures for data, codes and timestamps. */
+  --font-headline: "Space Grotesk", "Armata", sans-serif;
+  --font-title: "Inter", "Geist", sans-serif;
+  --font-body: "Inter", "Geist", sans-serif;
+  --font-label: "Inter", "Geist", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.font-headline {
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.font-mono {
+  font-feature-settings: "zero", "ss01";
+  letter-spacing: -0.01em;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+}
+
+/* subtle scrollbar for the lab-report / dense tables */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.float-slow { animation: float-slow 4.5s ease-in-out infinite; }
+
+/* "Block" treatment: a soft animated gradient edge used on featured
+   content blocks (dashboard hero, stat cards) for a layered, designed
+   feel instead of a flat border. */
+.block-glow {
+  position: relative;
+  isolation: isolate;
+}
+.block-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-secondary) 70%, transparent),
+    color-mix(in srgb, var(--color-warning) 55%, transparent),
+    color-mix(in srgb, var(--color-secondary) 70%, transparent)
+  );
+  background-size: 220% 220%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  opacity: 0.55;
+  animation: gradient-pan 7s ease-in-out infinite;
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.mesh-bg {
+  background-image:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-secondary) 18%, transparent), transparent 45%),
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--color-warning) 14%, transparent), transparent 40%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 50%);
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-secondary) 45%, transparent); }
+  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-secondary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-secondary) 0%, transparent); }
+}
+.pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.4,0,0.6,1) infinite; }
