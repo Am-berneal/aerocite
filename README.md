@@ -191,6 +191,38 @@ ASME Aviation Portal design system (`asme-blue #003C71`, `aviation-sky-blue #007
 `app/globals.css`. Typography pairs **Space Grotesk** (headlines), **Inter**
 (body/title/label), and **JetBrains Mono** (data/mono).
 
+## Why These Choices
+
+- **Citation-lock over claims.** A maintenance answer with no checkable page reference
+  isn't useful to a technician and isn't acceptable to a regulator — so every answer in
+  AeroCite is designed around *where it came from*, not just *what it says*.
+- **Abstention over confident guessing.** A wrong answer stated confidently is more
+  dangerous than no answer. The abstention threshold exists so the system says "I'm not
+  sure, here are the 3 most likely pages" instead of fabricating a torque value.
+- **A live test dashboard instead of a claimed accuracy number.** Anyone can write "94%
+  accurate" in a README. The `/tests` screen is built as a real pass/fail harness
+  against known question → page-number assertions, so the number is something a judge
+  (or a future CI run) can actually re-check, not just a claim.
+- **Revision diffing, not silent overwrites.** When a cited page is superseded, the
+  technician sees exactly what changed between revisions rather than a single "updated"
+  badge — because in aviation maintenance, *what* changed matters as much as *that* it
+  changed.
+
+## Limitations
+
+- **No vision or RAG backend yet.** All defect detections, citations, and confidence
+  scores on screen are realistic mock data wired into working React state — the
+  interaction model (filters, abstention flow, review queue, export) is fully
+  functional, but nothing is reading a real image or a real manual PDF yet.
+- **No live manual ingestion.** The manuals catalog, revision tracking, and page
+  citations are illustrative content, not an indexed corpus.
+- **No authentication or multi-user state.** This is a single-session prototype; there's
+  no backend persistence, so nothing a technician does (review sign-offs, flags) survives
+  a reload.
+- **No real accuracy numbers to report.** Once a real RAG backend exists, the `/tests`
+  dashboard is built to report genuine pass/fail numbers against it — right now it's
+  running against representative mock data, so no accuracy claim is made in this README.
+
 ## 🛠️ Stack
 
 - Next.js 16 (App Router, TypeScript)
