@@ -72,19 +72,16 @@ live, judge-runnable test suite instead of a claims-only pitch.
 </p>
 
 AeroCite is structured as three layers with a single, deliberate seam between what
-exists today and what comes next. The **presentation layer** — all 16 routes, built
-on [Next.js 16](https://nextjs.org/)'s App Router with [React 19](https://react.dev/)
-and [TypeScript](https://www.typescriptlang.org/) — is complete and fully interactive,
-with every screen's state (filters, the review queue, abstention flow, export
-configuration) running client-side against realistic mock data. Sitting beneath it,
-the **UI system** layer supplies a shared, token-driven design language — motion,
-color, type, and spacing defined once and consumed everywhere — so new screens inherit
-the same feel by construction rather than by convention. The **next step** layer is
-marked explicitly rather than quietly assumed: a vision model for defect detection and
-a RAG pipeline for page-level manual citation are the scoped integration point where
-AeroCite moves from a fully-functional interaction model to a fully-functional product.
-That boundary is drawn on purpose, not left implicit (see *Why These Choices* and
-*Limitations* below).
+exists today and what comes next:
+
+| Layer | Role | Code |
+|---|---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" width="24"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="24"> **Presentation** | All 16 routes, fully interactive. Every screen's state — filters, the review queue, abstention flow, export configuration — runs client-side against realistic mock data. Complete today. | [`app/`](app) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="24"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" width="24"> **UI System** | A shared, token-driven design language — motion, color, type, and spacing defined once and consumed everywhere — so new screens inherit the same feel by construction, not convention. | [`components/ui.tsx`](components/ui.tsx), [`app/globals.css`](app/globals.css) |
+| 🧭🔬 **Next Step** *(not yet built)* | Vision model for defect detection + RAG pipeline for page-level manual citation — the scoped integration point where AeroCite moves from a fully-functional interaction model to a fully-functional product. | *planned* |
+
+That boundary is drawn on purpose, not left implicit — see *Why These Choices* and
+*Limitations* below.
 
 ## 🔄 How It Works
 
@@ -252,16 +249,16 @@ ASME Aviation Portal design system (`asme-blue #003C71`, `aviation-sky-blue #007
 
 ## 🛠️ Stack
 
-| | Technology | Role |
-|:---:|---|---|
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" width="28"> | [Next.js 16](https://nextjs.org/) | App Router, routing, rendering |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="28"> | [React 19](https://react.dev/) | Component model, client state |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="28"> | [TypeScript 5](https://www.typescriptlang.org/) | Type safety across the app |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="28"> | [Tailwind CSS v4](https://tailwindcss.com/) | `@theme`-token design system, utility styling |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" width="28"> | [Framer Motion](https://motion.dev/) | Page transitions, scroll reveals, layout springs, micro-interactions |
-| <img src="https://cdn.simpleicons.org/googlefonts/4285F4" width="26"> | [Material Symbols](https://fonts.google.com/icons) | Icon set, via a custom `Icon` wrapper (`components/Icon.tsx`) |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="28"> | [Docker](https://www.docker.com/) | Standalone multi-stage containerized build |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="28"> | [Node.js](https://nodejs.org/) + [npm](https://www.npmjs.com/) | Runtime and package management |
+| | Layer | Technology | Version | Why |
+|:---:|---|---|---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" width="28"> | Framework | [Next.js](https://nextjs.org/) | 16 (App Router) | File-system routing across 16 screens, server/client components, and a standalone output mode that makes the Docker image small |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="28"> | UI library | [React](https://react.dev/) | 19 | Component model and client-side state for every interactive flow (filters, review queue, abstention, export) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="28"> | Language | [TypeScript](https://www.typescriptlang.org/) | 5 | Type safety across components, routes, and shared UI primitives |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="28"> | Styling | [Tailwind CSS](https://tailwindcss.com/) | v4 (`@theme` tokens) | One token source for the ASME Aviation Portal palette, type scale, and radii — consumed consistently across all 16 pages |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" width="28"> | Motion | [Framer Motion](https://motion.dev/) | latest | Page transitions, scroll reveals, layout springs, and micro-interactions — the "best transitions" requirement, applied app-wide rather than per-page |
+| <img src="https://cdn.simpleicons.org/googlefonts/4285F4" width="26"> | Icons | [Material Symbols](https://fonts.google.com/icons) | Outlined | Matches the original Stitch mockups exactly; wrapped in a swappable `Icon` component (`components/Icon.tsx`) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="28"> | Containerization | [Docker](https://www.docker.com/) | multi-stage build | Reproducible, judge-runnable environment — `docker compose up` with no local Node setup required |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="28"> | Runtime | [Node.js](https://nodejs.org/) + [npm](https://www.npmjs.com/) | 18+ | Standard, zero-config local dev and build toolchain |
 
 ## Notes for the demo
 
