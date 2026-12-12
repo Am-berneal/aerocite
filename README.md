@@ -15,7 +15,7 @@
   <img alt="tailwind" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white">
   <img alt="framer motion" src="https://img.shields.io/badge/Framer_Motion-animated-F2A900">
   <img alt="docker" src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-146C2E">
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-146C2E"></a>
 </p>
 
 > **Honest status badge, on purpose:** this reads "prototype," not "production" or a
@@ -67,27 +67,54 @@ live, judge-runnable test suite instead of a claims-only pitch.
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│      PRESENTATION — Next.js 16 (App Router) + React 19 + TS      │
-│  Onboarding │ Scan │ Ask the Manual │ Manuals │ Fleet │ Review   │
-│  Audit Log │ Test Dashboard │ Settings │ Export │ Assistant      │
-└────────────────────────────┬────────────────────────────────────┘
-                             │ Client-side state (interactive mock data)
-┌────────────────────────────▼────────────────────────────────────┐
-│           UI SYSTEM — Tailwind CSS v4 (@theme tokens)            │
-│   Framer Motion transitions · scroll reveals · block-glow edges  │
-└────────────────────────────┬────────────────────────────────────┘
-                             │ planned integration point
-┌────────────────────────────▼────────────────────────────────────┐
-│     NEXT STEP — Vision defect model + RAG manual retrieval       │
-│   Crack/dent/corrosion detector │ AMM/SRM page-level citation    │
-└─────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="public/architecture-diagram.png" alt="AeroCite system architecture diagram" width="900">
+</p>
 
-The prototype's presentation and interaction layer is fully built and wired to
-realistic mock data end-to-end; the vision/RAG backend is the deliberately-scoped
-next step (see *Notes for the demo*).
+AeroCite is structured as three layers with a single, deliberate seam between what
+exists today and what comes next. The **presentation layer** — all 16 routes, built
+on [Next.js 16](https://nextjs.org/)'s App Router with [React 19](https://react.dev/)
+and [TypeScript](https://www.typescriptlang.org/) — is complete and fully interactive,
+with every screen's state (filters, the review queue, abstention flow, export
+configuration) running client-side against realistic mock data. Sitting beneath it,
+the **UI system** layer supplies a shared, token-driven design language — motion,
+color, type, and spacing defined once and consumed everywhere — so new screens inherit
+the same feel by construction rather than by convention. The **next step** layer is
+marked explicitly rather than quietly assumed: a vision model for defect detection and
+a RAG pipeline for page-level manual citation are the scoped integration point where
+AeroCite moves from a fully-functional interaction model to a fully-functional product.
+That boundary is drawn on purpose, not left implicit (see *Why These Choices* and
+*Limitations* below).
+
+## 🔄 How It Works
+
+A technician's path through AeroCite follows the same loop the hackathon brief
+describes — inspect, ask, verify, record — with every step designed to leave a
+checkable trail:
+
+1. **Capture.** The technician opens `/scan` and frames a structural area with the
+   live viewfinder. In the target system, this frame is passed to a vision model
+   trained to flag cracks, dents, and corrosion; in this prototype, it routes to a
+   representative scan result.
+2. **Detect & score.** `/scan/result` returns a defect classification with a
+   confidence score and similar historical findings for comparison — never a bare
+   "defect found" with no basis to evaluate it against.
+3. **Ask & cite.** On `/ask`, a technician's question is answered with a
+   revision-stamped citation pointing to the exact AMM/SRM page it came from, openable
+   in one tap via `/manuals/document`.
+4. **Abstain when uncertain.** If confidence on either a detection or a citation falls
+   below threshold, AeroCite says so explicitly — surfacing the top candidate pages or
+   comparable findings — rather than presenting a guess as fact.
+5. **Route for sign-off.** Anything abstained or flagged lands in `/review`, where a
+   technician confirms or corrects it; both outcomes are recorded, not silently
+   dropped.
+6. **Audit & export.** Every scan, citation, and decision is written to `/audit` as a
+   filterable, timestamped trail, and `/settings/export` turns a selected period into a
+   compliance-ready report.
+7. **Verify, continuously.** Independently of any single technician's session,
+   `/tests` runs a standing set of question → expected-page assertions against the
+   citation pipeline, so the system's reliability is something a judge — or a future
+   CI pipeline — can check directly rather than take on faith.
 
 ## 🚀 Quick Start
 
@@ -245,4 +272,4 @@ real vision/RAG backend is the next step; the UI and interaction model are compl
 
 ## 📄 License
 
-MIT License.
+[MIT License](LICENSE).
