@@ -93,8 +93,8 @@ next step (see *Notes for the demo*).
 
 ### Prerequisites
 
-- Node.js 18+
-- npm
+- [Node.js](https://nodejs.org/) 18+
+- [npm](https://www.npmjs.com/)
 
 ### 1. Install dependencies
 
@@ -125,71 +125,71 @@ docker compose up --build
 
 Access at **http://localhost:3000**.
 
-This uses Next.js's standalone output mode (`output: "standalone"` in
-`next.config.ts`) with a multi-stage `Dockerfile`, so the final image only ships
+This uses [Next.js](https://nextjs.org/)'s standalone output mode (`output: "standalone"` in
+`next.config.ts`) with a multi-stage [`Dockerfile`](Dockerfile), so the final image only ships
 the pruned server bundle — not the full `node_modules` tree. No environment
 variables are required to run the demo.
 
 ## 📁 Project Structure
 
-```
-aerocite-app/
-├── app/
-│   ├── page.tsx                      # Onboarding / role select
-│   ├── home/page.tsx                 # Dashboard
-│   ├── scan/page.tsx                 # Live camera capture (fullscreen)
-│   ├── scan/result/page.tsx          # Defect scan result + similar findings
-│   ├── ask/page.tsx                  # Ask the Manual (citation-locked chat)
-│   ├── manuals/page.tsx              # Manuals catalog
-│   ├── manuals/document/page.tsx     # Document viewer
-│   ├── manuals/document/compare/     # Revision diff/comparison
-│   ├── review/page.tsx               # Flagged-for-review queue
-│   ├── fleet/page.tsx                # Fleet overview
-│   ├── fleet/[tail]/page.tsx         # Aircraft detail
-│   ├── audit/page.tsx                # Audit log
-│   ├── tests/page.tsx                # Citation-accuracy live test dashboard
-│   ├── settings/page.tsx             # Settings
-│   ├── settings/export/page.tsx      # Compliance report export
-│   └── assistant/page.tsx            # ASME × Aviation Lab desktop assistant
-├── components/
-│   ├── ui.tsx                        # Shared primitives (Card, Reveal, Stagger, StatRing...)
-│   ├── AppShell.tsx                  # Fullscreen vs. shell-wrapped routing
-│   ├── Sidebar.tsx / BottomNav.tsx   # Desktop / mobile navigation
-│   └── Icon.tsx                      # Material Symbols icon wrapper
-├── public/aerocite-logo.png
-├── Dockerfile
-├── docker-compose.yml
-└── README.md
-```
+| Path | Purpose |
+|---|---|
+| [`app/`](app) | All 16 routes — App Router pages |
+| [`app/page.tsx`](app/page.tsx) | Onboarding / role select |
+| [`app/home/page.tsx`](app/home/page.tsx) | Dashboard |
+| [`app/scan/page.tsx`](app/scan/page.tsx) | Live camera capture (fullscreen) |
+| [`app/scan/result/page.tsx`](app/scan/result/page.tsx) | Defect scan result + similar findings |
+| [`app/ask/page.tsx`](app/ask/page.tsx) | Ask the Manual (citation-locked chat) |
+| [`app/manuals/page.tsx`](app/manuals/page.tsx) | Manuals catalog |
+| [`app/manuals/document/page.tsx`](app/manuals/document/page.tsx) | Document viewer |
+| [`app/manuals/document/compare/`](app/manuals/document/compare) | Revision diff/comparison |
+| [`app/review/page.tsx`](app/review/page.tsx) | Flagged-for-review queue |
+| [`app/fleet/page.tsx`](app/fleet/page.tsx) | Fleet overview |
+| [`app/fleet/[tail]/page.tsx`](app/fleet/%5Btail%5D/page.tsx) | Aircraft detail |
+| [`app/audit/page.tsx`](app/audit/page.tsx) | Audit log |
+| [`app/tests/page.tsx`](app/tests/page.tsx) | Citation-accuracy live test dashboard |
+| [`app/settings/page.tsx`](app/settings/page.tsx) | Settings |
+| [`app/settings/export/page.tsx`](app/settings/export/page.tsx) | Compliance report export |
+| [`app/assistant/page.tsx`](app/assistant/page.tsx) | ASME × Aviation Lab desktop assistant |
+| [`components/ui.tsx`](components/ui.tsx) | Shared primitives (`Card`, `Reveal`, `Stagger`, `StatRing`...) |
+| [`components/AppShell.tsx`](components/AppShell.tsx) | Fullscreen vs. shell-wrapped routing |
+| [`components/Sidebar.tsx`](components/Sidebar.tsx) / [`components/BottomNav.tsx`](components/BottomNav.tsx) | Desktop / mobile navigation |
+| [`components/Icon.tsx`](components/Icon.tsx) | Material Symbols icon wrapper |
+| [`public/aerocite-logo.png`](public/aerocite-logo.png) | Logo asset |
+| [`Dockerfile`](Dockerfile) | Multi-stage standalone container build |
+| [`docker-compose.yml`](docker-compose.yml) | One-command local container run |
+| [`README.md`](README.md) | You are here |
 
 ## 📄 Pages
 
-| Route | Screen |
-|---|---|
-| `/` | Onboarding / role select |
-| `/home` | Dashboard |
-| `/scan` | Live camera capture (fullscreen) |
-| `/scan/result` | Defect scan result + similar findings |
-| `/ask` | Ask the Manual (citation-locked chat, abstention state) |
-| `/manuals` | Manuals catalog (search, revision status) |
-| `/manuals/document` | Document viewer (highlighted citation page) |
-| `/manuals/document/compare` | Revision diff/comparison |
-| `/review` | Flagged-for-review technician queue |
-| `/fleet` | Fleet overview (ATA chapter chart) |
-| `/fleet/[tail]` | Aircraft detail (findings / history / documents tabs) |
-| `/audit` | Audit log (filterable timeline) |
-| `/tests` | Citation-accuracy live test dashboard |
-| `/settings` | Settings |
-| `/settings/export` | Compliance report export |
-| `/assistant` | ASME × Aviation Lab desktop assistant |
+| Route | Screen | Source |
+|---|---|---|
+| `/` | Onboarding / role select | [`app/page.tsx`](app/page.tsx) |
+| `/home` | Dashboard | [`app/home/page.tsx`](app/home/page.tsx) |
+| `/scan` | Live camera capture (fullscreen) | [`app/scan/page.tsx`](app/scan/page.tsx) |
+| `/scan/result` | Defect scan result + similar findings | [`app/scan/result/page.tsx`](app/scan/result/page.tsx) |
+| `/ask` | Ask the Manual (citation-locked chat, abstention state) | [`app/ask/page.tsx`](app/ask/page.tsx) |
+| `/manuals` | Manuals catalog (search, revision status) | [`app/manuals/page.tsx`](app/manuals/page.tsx) |
+| `/manuals/document` | Document viewer (highlighted citation page) | [`app/manuals/document/page.tsx`](app/manuals/document/page.tsx) |
+| `/manuals/document/compare` | Revision diff/comparison | [`app/manuals/document/compare/page.tsx`](app/manuals/document/compare/page.tsx) |
+| `/review` | Flagged-for-review technician queue | [`app/review/page.tsx`](app/review/page.tsx) |
+| `/fleet` | Fleet overview (ATA chapter chart) | [`app/fleet/page.tsx`](app/fleet/page.tsx) |
+| `/fleet/[tail]` | Aircraft detail (findings / history / documents tabs) | [`app/fleet/[tail]/page.tsx`](app/fleet/%5Btail%5D/page.tsx) |
+| `/audit` | Audit log (filterable timeline) | [`app/audit/page.tsx`](app/audit/page.tsx) |
+| `/tests` | Citation-accuracy live test dashboard | [`app/tests/page.tsx`](app/tests/page.tsx) |
+| `/settings` | Settings | [`app/settings/page.tsx`](app/settings/page.tsx) |
+| `/settings/export` | Compliance report export | [`app/settings/export/page.tsx`](app/settings/export/page.tsx) |
+| `/assistant` | ASME × Aviation Lab desktop assistant | [`app/assistant/page.tsx`](app/assistant/page.tsx) |
 
 ## 🎨 Design System
 
 Colors, type scale, radii and motion timings are lifted directly from the
 ASME Aviation Portal design system (`asme-blue #003C71`, `aviation-sky-blue #0077C8`,
-`abstention-amber #F2A900`) and defined as Tailwind v4 `@theme` tokens in
-`app/globals.css`. Typography pairs **Space Grotesk** (headlines), **Inter**
-(body/title/label), and **JetBrains Mono** (data/mono).
+`abstention-amber #F2A900`) and defined as [Tailwind CSS v4](https://tailwindcss.com/)
+`@theme` tokens in [`app/globals.css`](app/globals.css). Typography pairs
+[**Space Grotesk**](https://fonts.google.com/specimen/Space+Grotesk) (headlines),
+[**Inter**](https://fonts.google.com/specimen/Inter) (body/title/label), and
+[**JetBrains Mono**](https://www.jetbrains.com/lp/mono/) (data/mono).
 
 ## Why These Choices
 
@@ -225,11 +225,16 @@ ASME Aviation Portal design system (`asme-blue #003C71`, `aviation-sky-blue #007
 
 ## 🛠️ Stack
 
-- Next.js 16 (App Router, TypeScript)
-- Tailwind CSS v4
-- Framer Motion (page transitions, scroll reveals, layout springs, micro-interactions)
-- Material Symbols icon set via a custom `Icon` wrapper (`components/Icon.tsx`)
-- Docker (standalone multi-stage build)
+| | Technology | Role |
+|:---:|---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" width="28"> | [Next.js 16](https://nextjs.org/) | App Router, routing, rendering |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="28"> | [React 19](https://react.dev/) | Component model, client state |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="28"> | [TypeScript 5](https://www.typescriptlang.org/) | Type safety across the app |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="28"> | [Tailwind CSS v4](https://tailwindcss.com/) | `@theme`-token design system, utility styling |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg" width="28"> | [Framer Motion](https://motion.dev/) | Page transitions, scroll reveals, layout springs, micro-interactions |
+| <img src="https://cdn.simpleicons.org/googlefonts/4285F4" width="26"> | [Material Symbols](https://fonts.google.com/icons) | Icon set, via a custom `Icon` wrapper (`components/Icon.tsx`) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="28"> | [Docker](https://www.docker.com/) | Standalone multi-stage containerized build |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="28"> | [Node.js](https://nodejs.org/) + [npm](https://www.npmjs.com/) | Runtime and package management |
 
 ## Notes for the demo
 
